@@ -10,10 +10,17 @@ def parse_query(qs: str) -> dict:
     segments = qs.strip().removeprefix("?").split("&")
     for s in segments:
         segment_items = s.partition("=")
-        if segment_items[1] and segment_items[0]:
-            if segment_items[0] in result : result[segment_items[0]].append(unquote_plus(segment_items[2]))
+        key = segment_items[0]
+        sep = segment_items[1]
+        value = segment_items[2]
+
+        if key:
+            if key in result and isinstance(result[key], list):
+                result[key].append(unquote_plus(value))
+            elif key in result:
+                result[key] = [result[key], unquote_plus(value)]
             else:
-                result[segment_items[0]] = [unquote_plus(segment_items[2])]
+                result[key] = unquote_plus(value)
 
     return result
 
