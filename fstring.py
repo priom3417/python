@@ -1,16 +1,19 @@
 def render_receipt(items: list[dict]) -> str:
-    header = f"{'Item':<20} {'Qty':<4} {'Price':<12}"
+    header = f"{'Item':<20}{'Qty':>4}{'Price':>12}"
     underline = '-' * 36
+    lines = [header, underline]
     total = 0
-    rows = []
     for item in items:
         name = item["name"] if len(item['name']) <= 20 else item['name'][0:19] + "…"
         product_price = item['price'] * item['qty']
         total += product_price
-        rows.append(f"{name:<20} {item['qty']:<4} {product_price:<12,.2f}")
+        lines.append(f"{name:<20}{item['qty']:>4}{product_price:>12,.2f}")
 
-    footer = f"{"TOTAL":<26} {total:<12}"
-    result = header + "\n" + underline + "\n" + '\n'.join(rows) + '\n' + underline + '\n' + footer
+    lines.append(underline)
+    footer = f"{'TOTAL':<26}{total:>12,.2f}"
+    lines.append(footer)
+
+    result = '\n'.join(lines)
 
     return result
 
