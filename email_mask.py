@@ -1,26 +1,24 @@
 def email_mask(email: str) -> str:
-    parts = email.strip().split('@')
+    local, sep, domain = email.strip().partition('@')
 
-    if len(parts) == 2 and parts[0] and parts[1]:
-        local = parts[0]
-        domain = parts[1]
-        asters = 0
-        last = ""
-        if len(local) == 2:
-            asters = 1
-        elif len(local) > 2:
-            asters = len(local[1:-1])
-            last = local[-1]
-        
-        return local[0] + asters * "*" + last + '@' + domain.lower()
+    if not local or not sep or not domain or '@' in domain:
+        raise ValueError(f"Invalid email: {email!r}")
+
+    if len(local) <= 2:
+        return f"{local[0]}{'*' * (len(local) - 1)}{sep}{domain.lower()}"
     else:
-        raise ValueError(f"Invalid email: {email}")
+        return f"{local[0]}{'*' * len(local[1:-1])}{sep}{domain.lower()}"
 
-print(email_mask("priom7854@gmail.com"))
 print(email_mask("  pr@gmail.com  "))
 print(email_mask("p@gmail.com"))
-#print(email_mask("@gmail.com"))
-print(email_mask("priomdghhh@kk.com"))
-print(email_mask("prio@hhhh"))
-#print(email_mask("@"))
-#print(email_mask("  @  "))
+print(email_mask("priom7854@gmail.com"))
+print(email_mask("@"))
+
+# 
+# print(email_mask("  pr@gmail.com  "))
+# print(email_mask("p@gmail.com"))
+# #print(email_mask("@gmail.com"))
+# print(email_mask("priomdghhh@kk.com"))
+# print(email_mask("prio@hhhh"))
+# #print(email_mask("@"))
+# #print(email_mask("  @  "))
