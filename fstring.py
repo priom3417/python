@@ -10,7 +10,7 @@ def render_receipt(items: list[dict]) -> str:
         lines.append(f"{name:<20}{item['qty']:>4}{product_price:>12,.2f}")
 
     lines.append(underline)
-    footer = f"{'TOTAL':<26}{total:>12,.2f}"
+    footer = f"{'TOTAL':<24}{total:>12,.2f}"
     lines.append(footer)
 
     result = '\n'.join(lines)
