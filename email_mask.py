@@ -7,12 +7,16 @@ def email_mask(email: str) -> str:
     if len(local) <= 2:
         return f"{local[0]}{'*' * (len(local) - 1)}{sep}{domain.lower()}"
     else:
-        return f"{local[0]}{'*' * len(local[1:-1])}{sep}{domain.lower()}"
+        return f"{local[0]}{'*' * len(local[1:-1])}{local[-1:]}{sep}{domain.lower()}"
 
 print(email_mask("  pr@gmail.com  "))
 print(email_mask("p@gmail.com"))
 print(email_mask("priom7854@gmail.com"))
-print(email_mask("@"))
+
+try:
+    print(email_mask("@qqqqqqqqqqqqq"))
+except ValueError as e:
+    print(e)
 
 # 
 # print(email_mask("  pr@gmail.com  "))
