@@ -9,30 +9,18 @@
 
 #Approach End: 1:21
 
-def group_anagram(slist: str) -> list:
+from collections import defaultdict
 
-    if not isinstance(slist, list) or not slist:
-        return []
-
-    str_tracker = dict()
+def group_anagram(slist: list[str]) -> list[list[str]]:
+    groups = defaultdict(list)
     for s in slist:
         sorted_str = "".join(sorted(s))
-        if sorted_str in str_tracker:
-            str_tracker[sorted_str].append(s)
-        else:
-            str_tracker[sorted_str] = [s]
-
-    result = []
-    for k, v in str_tracker.items():
-        result.append(v)
-
-    return result
+        groups[sorted_str].append(s)
+    return list(groups.values())
 
 print(group_anagram([""]))
 print(group_anagram([]))
-print(group_anagram(0))
-print(group_anagram(1))
 print(group_anagram(["eaat","teaa","tan","ate","nat","baaat"]))
-print(group_anagram(["eaat","teaa","tan","ate","nat","baaat"]))
+print(group_anagram(["eat","teaa","tan","ate","nat","baaat"]))
 
 #code end: 1.44
